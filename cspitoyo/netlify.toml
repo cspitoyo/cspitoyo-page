@@ -1,6 +1,6 @@
 [build]
   publish = "cspitoyo"
-  functions = "functions"
+  functions = "cspitoyo/netlify/functions"
 
 [[redirects]]
   from = "/admin"
