@@ -2,6 +2,14 @@
   publish = "cspitoyo"
   functions = "cspitoyo/netlify/functions"
 
+[functions]
+  directory = "cspitoyo/netlify/functions"
+
+[[redirects]]
+  from = "/.netlify/functions/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
 [[redirects]]
   from = "/admin"
   to = "/admin/index.html"
