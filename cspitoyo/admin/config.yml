@@ -1,0 +1,75 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "posts"
+    label: "Writing"
+    folder: "content/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Food & Waste", value: "food-waste" }
+          - { label: "Data Story", value: "data-story" }
+          - { label: "Running", value: "running" }
+          - { label: "Sustainability", value: "sustainability" }
+          - { label: "Life", value: "life" }
+      - { label: "Description", name: "description", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Draft", name: "draft", widget: "boolean", default: true }
+
+  - name: "projects"
+    label: "Projects"
+    folder: "content/projects"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options:
+          - { label: "Digital Tool", value: "Digital Tool" }
+          - { label: "Data Viz", value: "Data Viz" }
+          - { label: "Programme Delivery", value: "Programme Delivery" }
+          - { label: "Research", value: "Research" }
+      - { label: "Description", name: "description", widget: "string" }
+      - { label: "Link", name: "link", widget: "string", required: false }
+      - { label: "Tags (comma separated)", name: "tags", widget: "string" }
+      - { label: "Order", name: "order", widget: "number", default: 99 }
+
+  - name: "now"
+    label: "Now Page"
+    files:
+      - label: "Now"
+        name: "now"
+        file: "content/now.yml"
+        fields:
+          - { label: "Last Updated", name: "updated", widget: "string" }
+          - label: "Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "About"
+        name: "about"
+        file: "content/about.yml"
+        fields:
+          - { label: "Bio Paragraph 1", name: "p1", widget: "text" }
+          - { label: "Bio Paragraph 2", name: "p2", widget: "text" }
+          - { label: "Bio Paragraph 3", name: "p3", widget: "text" }
+          - { label: "Bio Paragraph 4", name: "p4", widget: "text" }
