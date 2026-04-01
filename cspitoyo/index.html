@@ -6,535 +6,250 @@
   <title>Chandra Singgih Pitoyo — cspitoyo.com</title>
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #F7F5F0;
-      --ink: #1C1C1A;
-      --ink-soft: #6B6860;
-      --accent: #3D6B4F;
-      --accent-warm: #C4875A;
-      --line: #E2DDD6;
-      --serif: 'Lora', Georgia, serif;
-      --mono: 'DM Mono', monospace;
-      --max: 680px;
+      --bg: #F7F5F0; --ink: #1C1C1A; --ink-soft: #6B6860;
+      --accent: #3D6B4F; --accent-warm: #C4875A; --line: #E2DDD6;
+      --serif: 'Lora', Georgia, serif; --mono: 'DM Mono', monospace; --max: 680px;
     }
-
     html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: 17px;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-      padding: 0 2rem;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-logo {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 300;
-      color: var(--ink-soft);
-      text-decoration: none;
-      letter-spacing: 0.06em;
-      text-transform: lowercase;
-      transition: color 0.2s;
-    }
-
+    body { background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); padding: 0 2rem; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--ink); text-decoration: none; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 12px; font-weight: 300; color: var(--ink-soft); text-decoration: none; letter-spacing: 0.06em; text-transform: lowercase; transition: color 0.2s; }
     .nav-links a:hover { color: var(--accent); }
-
-    section {
-      padding: 5rem 2rem;
-      max-width: var(--max);
-      margin: 0 auto;
-    }
-
+    section { padding: 5rem 2rem; max-width: var(--max); margin: 0 auto; }
     section + section { border-top: 1px solid var(--line); }
-
     #home { padding-top: 9rem; padding-bottom: 5rem; }
-
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 300;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.25rem;
-    }
-
-    h1 {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      font-weight: 500;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.5rem;
-    }
-
+    .eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
     h1 em { font-style: italic; color: var(--accent); }
-
-    .hero-body {
-      font-size: 17px;
-      color: var(--ink-soft);
-      max-width: 520px;
-      margin-bottom: 2.5rem;
-    }
-
+    .hero-body { font-size: 17px; color: var(--ink-soft); max-width: 520px; margin-bottom: 2.5rem; }
     .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-
-    .tag {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 300;
-      letter-spacing: 0.06em;
-      padding: 0.3rem 0.75rem;
-      border: 1px solid var(--line);
-      border-radius: 2px;
-      color: var(--ink-soft);
-    }
-
-    h2 {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-sub {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-soft);
-      margin-bottom: 2.5rem;
-      font-weight: 300;
-    }
-
+    .tag { font-family: var(--mono); font-size: 11px; font-weight: 300; letter-spacing: 0.06em; padding: 0.3rem 0.75rem; border: 1px solid var(--line); border-radius: 2px; color: var(--ink-soft); }
+    h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+    .section-sub { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-bottom: 2.5rem; font-weight: 300; }
     .about-body p { color: var(--ink-soft); margin-bottom: 1.25rem; }
     .about-body p:last-child { margin-bottom: 0; }
     .about-body strong { color: var(--ink); font-weight: 500; }
-
     .now-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
-
     .now-list li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.75rem; align-items: start; }
-
     .now-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 0.6rem; }
-
-    .now-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 300;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-warm);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
+    .now-label { font-family: var(--mono); font-size: 11px; font-weight: 300; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-warm); display: block; margin-bottom: 0.2rem; }
     .now-text { color: var(--ink-soft); font-size: 16px; }
-
-    .posts { display: flex; flex-direction: column; gap: 0; }
-
-    .post-item {
-      padding: 1.5rem 0;
-      border-bottom: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1rem;
-      align-items: start;
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
+    .posts { display: flex; flex-direction: column; }
+    .post-item { padding: 1.5rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; cursor: pointer; transition: opacity 0.2s; }
     .post-item:first-child { border-top: 1px solid var(--line); }
     .post-item:hover { opacity: 0.6; }
-
-    .post-category {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 300;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
-
+    .post-category { font-family: var(--mono); font-size: 11px; font-weight: 300; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
     .post-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 500; color: var(--ink); margin-bottom: 0.35rem; }
-
     .post-desc { font-size: 14px; color: var(--ink-soft); }
-
     .post-date { font-family: var(--mono); font-size: 11px; font-weight: 300; color: var(--ink-soft); white-space: nowrap; padding-top: 0.2rem; }
-
-    .empty-state {
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 300;
-      color: var(--ink-soft);
-      font-style: italic;
-      padding: 2rem 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
+    .empty-state { font-family: var(--mono); font-size: 13px; font-weight: 300; color: var(--ink-soft); font-style: italic; padding: 2rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .projects { display: flex; flex-direction: column; gap: 1.5rem; }
-
-    .project-card {
-      padding: 1.5rem;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
+    .project-card { padding: 1.5rem; border: 1px solid var(--line); border-radius: 4px; text-decoration: none; color: inherit; display: block; transition: border-color 0.2s, background 0.2s; }
     .project-card:hover { border-color: var(--accent); background: #fff; }
-
     .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
-
     .project-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 500; }
-
-    .project-type {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 300;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-warm);
-      border: 1px solid var(--line);
-      padding: 0.2rem 0.5rem;
-      border-radius: 2px;
-      white-space: nowrap;
-    }
-
+    .project-type { font-family: var(--mono); font-size: 10px; font-weight: 300; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-warm); border: 1px solid var(--line); padding: 0.2rem 0.5rem; border-radius: 2px; white-space: nowrap; }
     .project-desc { font-size: 15px; color: var(--ink-soft); margin-bottom: 1rem; }
-
     .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-
-    .project-tag {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 300;
-      color: var(--ink-soft);
-      background: var(--bg);
-      border: 1px solid var(--line);
-      padding: 0.2rem 0.5rem;
-      border-radius: 2px;
-    }
-
+    .project-tag { font-family: var(--mono); font-size: 10px; font-weight: 300; color: var(--ink-soft); background: var(--bg); border: 1px solid var(--line); padding: 0.2rem 0.5rem; border-radius: 2px; }
     .contact-body { color: var(--ink-soft); margin-bottom: 2rem; }
-
     .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
-
     .contact-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--ink); font-size: 15px; transition: color 0.2s; }
-
     .contact-link:hover { color: var(--accent); }
-
-    .contact-link-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 300;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      width: 80px;
-      flex-shrink: 0;
-    }
-
-    /* POST MODAL */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(28,28,26,0.6);
-      z-index: 200;
-      backdrop-filter: blur(2px);
-      overflow-y: auto;
-      padding: 2rem;
-    }
-
+    .contact-link-label { font-family: var(--mono); font-size: 11px; font-weight: 300; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); width: 80px; flex-shrink: 0; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(28,28,26,0.6); z-index: 200; backdrop-filter: blur(2px); overflow-y: auto; padding: 2rem; }
     .modal-overlay.open { display: flex; justify-content: center; align-items: flex-start; padding-top: 80px; }
-
-    .modal {
-      background: var(--bg);
-      max-width: var(--max);
-      width: 100%;
-      padding: 3rem;
-      border-radius: 4px;
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 1.5rem;
-      right: 1.5rem;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-soft);
-      background: none;
-      border: 1px solid var(--line);
-      padding: 0.3rem 0.75rem;
-      cursor: pointer;
-      border-radius: 2px;
-      letter-spacing: 0.06em;
-    }
-
+    .modal { background: var(--bg); max-width: var(--max); width: 100%; padding: 3rem; border-radius: 4px; position: relative; }
+    .modal-close { position: absolute; top: 1.5rem; right: 1.5rem; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); background: none; border: 1px solid var(--line); padding: 0.3rem 0.75rem; cursor: pointer; border-radius: 2px; letter-spacing: 0.06em; }
     .modal-close:hover { color: var(--ink); border-color: var(--ink); }
-
     .modal-category { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
-
     .modal-title { font-size: 1.75rem; font-weight: 500; margin-bottom: 0.5rem; line-height: 1.25; }
-
     .modal-date { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
-
     .modal-body { color: var(--ink-soft); }
     .modal-body p { margin-bottom: 1.25rem; }
     .modal-body h2, .modal-body h3 { color: var(--ink); margin: 2rem 0 0.75rem; font-size: 1.1rem; }
     .modal-body a { color: var(--accent); }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 2rem;
-      max-width: var(--max);
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
+    .skeleton { background: var(--line); border-radius: 2px; animation: pulse 1.5s ease infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    footer { border-top: 1px solid var(--line); padding: 2rem; max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
     footer p { font-family: var(--mono); font-size: 11px; font-weight: 300; color: var(--ink-soft); letter-spacing: 0.04em; }
-
-    .admin-link { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); text-decoration: none; opacity: 0.5; }
+    .admin-link { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); text-decoration: none; opacity: 0.4; }
     .admin-link:hover { opacity: 1; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
     .fade-up { opacity: 0; animation: fadeUp 0.6s ease forwards; }
-    .fade-up:nth-child(1) { animation-delay: 0.1s; }
-    .fade-up:nth-child(2) { animation-delay: 0.2s; }
-    .fade-up:nth-child(3) { animation-delay: 0.3s; }
-    .fade-up:nth-child(4) { animation-delay: 0.4s; }
-
-    @media (max-width: 600px) {
-      nav { padding: 0 1.25rem; }
-      .nav-links { gap: 1.25rem; }
-      section { padding: 4rem 1.25rem; }
-      #home { padding-top: 7rem; }
-      footer { padding: 2rem 1.25rem; flex-direction: column; gap: 0.5rem; text-align: center; }
-      .modal { padding: 2rem 1.5rem; }
-    }
+    .fade-up:nth-child(1){animation-delay:0.1s} .fade-up:nth-child(2){animation-delay:0.2s} .fade-up:nth-child(3){animation-delay:0.3s} .fade-up:nth-child(4){animation-delay:0.4s}
+    @media(max-width:600px){nav{padding:0 1.25rem}.nav-links{gap:1.25rem}section{padding:4rem 1.25rem}#home{padding-top:7rem}footer{padding:2rem 1.25rem;flex-direction:column;gap:0.5rem;text-align:center}.modal{padding:2rem 1.5rem}}
   </style>
 </head>
 <body>
 
-  <nav>
-    <a class="nav-logo" href="#home">cspitoyo.com</a>
-    <ul class="nav-links">
-      <li><a href="#about">about</a></li>
-      <li><a href="#now">now</a></li>
-      <li><a href="#writing">writing</a></li>
-      <li><a href="#projects">projects</a></li>
-      <li><a href="#contact">contact</a></li>
-    </ul>
-  </nav>
+<nav>
+  <a class="nav-logo" href="#home">cspitoyo.com</a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#now">now</a></li>
+    <li><a href="#writing">writing</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
 
-  <section id="home">
-    <p class="eyebrow fade-up">Chandra Singgih Pitoyo</p>
-    <h1 class="fade-up">Sustainability in work.<br><em>Sustainability in life.</em></h1>
-    <p class="hero-body fade-up">Project manager, data tinkerer, and sustainability practitioner based in Brighton. I deliver programmes, build small tools, and try to live what I work on — no clear cut between the two.</p>
-    <div class="hero-tags fade-up">
-      <span class="tag">circular economy</span>
-      <span class="tag">food systems</span>
-      <span class="tag">data viz</span>
-      <span class="tag">digital products</span>
-      <span class="tag">coffee</span>
-      <span class="tag">running</span>
-      <span class="tag">cooking</span>
-    </div>
-  </section>
-
-  <section id="about">
-    <p class="eyebrow">About</p>
-    <h2>A bit about me</h2>
-    <p class="section-sub">The longer version</p>
-    <div class="about-body" id="about-content">
-      <p>I'm a Project Manager at Brighton & Hove City Council, currently delivering a citywide food waste collection service under the UK's Simpler Recycling programme. Before that, I studied <strong>Sustainable Development at the University of Sussex</strong> (Distinction), and Industrial Engineering at ITB in Indonesia.</p>
-      <p>My work sits at the intersection of <strong>sustainability systems, operational delivery, and digital tools</strong>. I'm drawn to the gap between policy and practice — how systems change actually happens, and what role people, tools, and behaviour play in it.</p>
-      <p>Working in sustainability made me more aware — of what I consume, what I buy, what I waste. I try to carry that awareness into everyday life too. Not performatively, just honestly. This site documents both sides.</p>
-      <p>Outside work: I run, I cook, I take coffee too seriously, and I'm slowly building things with data that I find interesting.</p>
-    </div>
-  </section>
-
-  <section id="now">
-    <p class="eyebrow">Now</p>
-    <h2>What I'm working on</h2>
-    <p class="section-sub" id="now-updated">Updated April 2025</p>
-    <ul class="now-list" id="now-list">
-      <li><div class="now-dot"></div><div><span class="now-label">Work</span><span class="now-text">Delivering Brighton & Hove's food waste collection rollout.</span></div></li>
-    </ul>
-  </section>
-
-  <section id="writing">
-    <p class="eyebrow">Writing</p>
-    <h2>Notes & data stories</h2>
-    <p class="section-sub">Sustainability in work and life — no clear cut</p>
-    <div class="posts" id="posts-list">
-      <p class="empty-state">First pieces coming soon — food waste data, carbon footprints of meals, and what it's like running through a city that's trying to be greener.</p>
-    </div>
-  </section>
-
-  <section id="projects">
-    <p class="eyebrow">Projects</p>
-    <h2>Things I've built</h2>
-    <p class="section-sub">Tools, games, and data work</p>
-    <div class="projects" id="projects-list">
-      <a class="project-card" href="#">
-        <div class="project-header">
-          <span class="project-title">Recycling Game</span>
-          <span class="project-type">Digital Tool</span>
-        </div>
-        <p class="project-desc">An interactive game designed to make recycling decisions intuitive — built to explore how behaviour change tools can work better than information campaigns alone.</p>
-        <div class="project-tags">
-          <span class="project-tag">behaviour change</span>
-          <span class="project-tag">circular economy</span>
-          <span class="project-tag">vibe coding</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section id="contact">
-    <p class="eyebrow">Contact</p>
-    <h2>Get in touch</h2>
-    <p class="section-sub">Collaboration, conversation, or coffee</p>
-    <p class="contact-body">I'm always open to conversations about sustainability, circular economy, data tools, or whatever sits at those intersections. If something here resonates, reach out.</p>
-    <div class="contact-links">
-      <a class="contact-link" href="mailto:hello@cspitoyo.com">
-        <span class="contact-link-label">Email</span>
-        hello@cspitoyo.com
-      </a>
-      <a class="contact-link" href="https://linkedin.com/in/cspitoyo" target="_blank">
-        <span class="contact-link-label">LinkedIn</span>
-        linkedin.com/in/cspitoyo
-      </a>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2025 Chandra Singgih Pitoyo</p>
-    <p>Brighton, England</p>
-    <a class="admin-link" href="/admin">admin</a>
-  </footer>
-
-  <!-- POST MODAL -->
-  <div class="modal-overlay" id="modal-overlay">
-    <div class="modal">
-      <button class="modal-close" id="modal-close">close</button>
-      <p class="modal-category" id="modal-category"></p>
-      <h2 class="modal-title" id="modal-title"></h2>
-      <p class="modal-date" id="modal-date"></p>
-      <div class="modal-body" id="modal-body"></div>
-    </div>
+<section id="home">
+  <p class="eyebrow fade-up">Chandra Singgih Pitoyo</p>
+  <h1 class="fade-up">Sustainability in work.<br><em>Sustainability in life.</em></h1>
+  <p class="hero-body fade-up">Project manager, data tinkerer, and sustainability practitioner based in Brighton. I deliver programmes, build small tools, and try to live what I work on — no clear cut between the two.</p>
+  <div class="hero-tags fade-up">
+    <span class="tag">circular economy</span>
+    <span class="tag">food systems</span>
+    <span class="tag">data viz</span>
+    <span class="tag">digital products</span>
+    <span class="tag">coffee</span>
+    <span class="tag">running</span>
+    <span class="tag">cooking</span>
   </div>
+</section>
 
-  <script>
-    // Netlify Identity
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", user => {
-        if (!user) {
-          window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
-          });
-        }
-      });
+<section id="about">
+  <p class="eyebrow">About</p>
+  <h2>A bit about me</h2>
+  <p class="section-sub">The longer version</p>
+  <div class="about-body" id="about-content">
+    <p><span class="skeleton" style="display:block;height:1em;width:100%;margin-bottom:0.5rem"></span></p>
+  </div>
+</section>
+
+<section id="now">
+  <p class="eyebrow">Now</p>
+  <h2>What I'm working on</h2>
+  <p class="section-sub" id="now-updated">Loading...</p>
+  <ul class="now-list" id="now-list">
+    <li><div class="now-dot"></div><div><span class="skeleton" style="display:block;height:1em;width:200px"></span></div></li>
+  </ul>
+</section>
+
+<section id="writing">
+  <p class="eyebrow">Writing</p>
+  <h2>Notes & data stories</h2>
+  <p class="section-sub">Sustainability in work and life — no clear cut</p>
+  <div class="posts" id="posts-list">
+    <p class="empty-state">Loading...</p>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="eyebrow">Projects</p>
+  <h2>Things I've built</h2>
+  <p class="section-sub">Tools, games, and data work</p>
+  <div class="projects" id="projects-list">
+    <div class="skeleton" style="height:120px;border-radius:4px"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="eyebrow">Contact</p>
+  <h2>Get in touch</h2>
+  <p class="section-sub">Collaboration, conversation, or coffee</p>
+  <p class="contact-body">I'm always open to conversations about sustainability, circular economy, data tools, or whatever sits at those intersections. If something here resonates, reach out.</p>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:hello@cspitoyo.com">
+      <span class="contact-link-label">Email</span>hello@cspitoyo.com
+    </a>
+    <a class="contact-link" href="https://linkedin.com/in/cspitoyo" target="_blank">
+      <span class="contact-link-label">LinkedIn</span>linkedin.com/in/cspitoyo
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Chandra Singgih Pitoyo</p>
+  <p>Brighton, England</p>
+  <a class="admin-link" href="/admin">admin</a>
+</footer>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">close</button>
+    <p class="modal-category" id="modal-category"></p>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <p class="modal-date" id="modal-date"></p>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", user => {
+      if (!user) window.netlifyIdentity.on("login", () => { document.location.href = "/admin/"; });
+    });
+  }
+
+  function formatDate(d) {
+    return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  // Modal
+  const overlay = document.getElementById('modal-overlay');
+  document.getElementById('modal-close').onclick = () => overlay.classList.remove('open');
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+
+  function openPost(post) {
+    document.getElementById('modal-category').textContent = post.category || '';
+    document.getElementById('modal-title').textContent = post.title;
+    document.getElementById('modal-date').textContent = formatDate(post.date);
+    document.getElementById('modal-body').innerHTML = marked.parse(post.body || '');
+    overlay.classList.add('open');
+  }
+
+  // Load about + now
+  async function loadContent() {
+    try {
+      const res = await fetch('/.netlify/functions/get-content');
+      const { now, about } = await res.json();
+
+      // About
+      document.getElementById('about-content').innerHTML =
+        [about.p1, about.p2, about.p3, about.p4]
+          .filter(Boolean)
+          .map(p => `<p>${p}</p>`)
+          .join('');
+
+      // Now
+      document.getElementById('now-updated').textContent = `Updated ${now.updated}`;
+      document.getElementById('now-list').innerHTML = now.items.map(item => `
+        <li>
+          <div class="now-dot"></div>
+          <div>
+            <span class="now-label">${item.label}</span>
+            <span class="now-text">${item.text}</span>
+          </div>
+        </li>
+      `).join('');
+    } catch(e) {
+      console.error('Content load error:', e);
     }
+  }
 
-    // Parse frontmatter from markdown files
-    function parseFrontmatter(text) {
-      const match = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-      if (!match) return { data: {}, content: text };
-      try {
-        const data = jsyaml.load(match[1]);
-        return { data, content: match[2].trim() };
-      } catch(e) {
-        return { data: {}, content: text };
-      }
-    }
+  // Load posts
+  async function loadPosts() {
+    try {
+      const res = await fetch('/.netlify/functions/get-posts');
+      const posts = await res.json();
+      const el = document.getElementById('posts-list');
 
-    function formatDate(dateStr) {
-      const d = new Date(dateStr);
-      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    }
-
-    // Modal
-    const overlay = document.getElementById('modal-overlay');
-    document.getElementById('modal-close').onclick = () => overlay.classList.remove('open');
-    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
-
-    function openPost(post) {
-      document.getElementById('modal-category').textContent = post.category || '';
-      document.getElementById('modal-title').textContent = post.title;
-      document.getElementById('modal-date').textContent = formatDate(post.date);
-      document.getElementById('modal-body').innerHTML = marked.parse(post.body || '');
-      overlay.classList.add('open');
-      window.scrollTo(0, 0);
-    }
-
-    // These functions will load content from the CMS files via fetch
-    // In production on Netlify, these files are served statically
-    async function loadPosts() {
-      // Posts are loaded dynamically from the content/posts directory
-      // This requires a build step or Netlify Functions in production
-      // For now, the CMS will manage files and posts render from the file list
-      const postsEl = document.getElementById('posts-list');
-
-      // Sample post to show the format — replace with dynamic loading
-      const samplePosts = []; // Will be populated by CMS content
-
-      if (samplePosts.length === 0) {
-        postsEl.innerHTML = `<p class="empty-state">First pieces coming soon — food waste data, carbon footprints of meals, and what it's like running through a city that's trying to be greener.</p>`;
+      if (!posts.length) {
+        el.innerHTML = `<p class="empty-state">First pieces coming soon — food waste data, carbon footprints of meals, and what it's like running through a city that's trying to be greener.</p>`;
         return;
       }
 
-      postsEl.innerHTML = samplePosts.map(post => `
-        <div class="post-item" onclick="openPost(${JSON.stringify(post).replace(/"/g, '&quot;')})">
+      el.innerHTML = posts.map((post, i) => `
+        <div class="post-item" onclick='openPost(${JSON.stringify(post).replace(/'/g, "&#39;")})'>
           <div>
             <p class="post-category">${post.category}</p>
             <p class="post-title">${post.title}</p>
@@ -543,9 +258,43 @@
           <span class="post-date">${formatDate(post.date)}</span>
         </div>
       `).join('');
+    } catch(e) {
+      console.error('Posts load error:', e);
     }
+  }
 
-    loadPosts();
-  </script>
+  // Load projects
+  async function loadProjects() {
+    try {
+      const res = await fetch('/.netlify/functions/get-projects');
+      const projects = await res.json();
+      const el = document.getElementById('projects-list');
+
+      if (!projects.length) {
+        el.innerHTML = `<p class="empty-state">Projects coming soon.</p>`;
+        return;
+      }
+
+      el.innerHTML = projects.map(p => `
+        <a class="project-card" href="${p.link || '#'}">
+          <div class="project-header">
+            <span class="project-title">${p.title}</span>
+            <span class="project-type">${p.type}</span>
+          </div>
+          <p class="project-desc">${p.description}</p>
+          <div class="project-tags">
+            ${p.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}
+          </div>
+        </a>
+      `).join('');
+    } catch(e) {
+      console.error('Projects load error:', e);
+    }
+  }
+
+  loadContent();
+  loadPosts();
+  loadProjects();
+</script>
 </body>
 </html>
